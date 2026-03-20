@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLAZO - El Prode Argentino</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--v:#00e676;--n:#070709;--s:#0e0e12;--c:#13131a;--b:#1e1e2a;--t:#f0f0f5;--g:#5a5a70;--y:#ffd600}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--n);color:var(--t);font-family:'Barlow',sans-serif;min-height:100vh}
+.pg{display:none}.pg.on{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:54px;background:rgba(7,7,9,.97);border-bottom:1px solid var(--b)}
+.logo{font-family:'Bebas Neue',cursive;font-size:24px;color:var(--v);letter-spacing:3px;cursor:pointer}
+.nl{display:flex;gap:14px;list-style:none}
+.nl a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--g);cursor:pointer;text-decoration:none;transition:color .2s}
+.nl a:hover{color:var(--v)}
+.nl .cta{color:var(--v)!important;border:1px solid var(--v);padding:5px 10px;border-radius:2px;font-weight:700}
+
+/* UTILS */
+.w{max-width:840px;margin:0 auto;padding:70px 14px 60px}
+.eye{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--v);margin-bottom:8px}
+.bbt{font-family:'Bebas Neue',cursive}
+.badge{display:inline-block;background:var(--v);color:#000;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:2px;padding:4px 12px;border-radius:2px}
+.btn{display:inline-block;background:var(--v);color:#000;font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:3px;padding:13px 32px;border:none;border-radius:2px;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn:hover{background:#00ff8a;transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,230,118,.3)}
+.btn2{display:inline-block;background:transparent;color:var(--t);font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:3px;padding:12px 32px;border:1px solid var(--b);border-radius:2px;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn2:hover{border-color:var(--v);color:var(--v)}
+.btnwsp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#000;font-family:'Bebas Neue',cursive;font-size:17px;letter-spacing:2px;padding:13px 28px;border-radius:2px;text-decoration:none;cursor:pointer;transition:all .2s}
+.btnwsp:hover{background:#20c05a;transform:translateY(-2px)}
+.sec-tag{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--v);margin-bottom:8px}
+.sec-tit{font-family:'Bebas Neue',cursive;font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:2px;margin-bottom:10px}
+.div{width:44px;height:3px;background:var(--v);border-radius:2px;margin-bottom:28px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:4px}
+.sec{padding:70px 14px}
+.sec-in{max-width:840px;margin:0 auto}
+
+/* HOME HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 14px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(0,230,118,.07) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;inset:0;opacity:.03;background-image:repeating-linear-gradient(90deg,var(--v) 0,var(--v) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,var(--v) 0,var(--v) 1px,transparent 1px,transparent 80px);pointer-events:none}
+.hc{position:relative;z-index:1;max-width:840px}
+.ht{font-family:'Bebas Neue',cursive;font-size:clamp(68px,15vw,130px);line-height:.88;letter-spacing:4px;margin-bottom:18px}
+.ht .l1{display:block;color:#fff}
+.ht .l2{display:block;color:var(--v);text-shadow:0 0 50px rgba(0,230,118,.4)}
+.hs{font-family:'Barlow Condensed',sans-serif;font-size:clamp(14px,3vw,19px);color:var(--g);margin-bottom:36px;letter-spacing:1px}
+.hs strong{color:var(--t)}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.hstats{display:flex;gap:36px;justify-content:center;flex-wrap:wrap}
+.sn{font-family:'Bebas Neue',cursive;font-size:38px;color:var(--v);display:block;line-height:1}
+.sl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--g);margin-top:2px}
+
+/* PASOS */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:2px;background:var(--b);border:1px solid var(--b);border-radius:4px;overflow:hidden}
+.paso{background:var(--c);padding:28px 20px;transition:background .2s}
+.paso:hover{background:#16161f}
+.pn{font-family:'Bebas Neue',cursive;font-size:52px;color:var(--b);line-height:1;margin-bottom:10px;transition:color .2s}
+.paso:hover .pn{color:var(--v)}
+.pi2{font-size:22px;margin-bottom:8px;display:block}
+.pt{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;margin-bottom:5px}
+.pd{font-size:12px;color:var(--g);line-height:1.6}
+
+/* PARTIDOS ROW */
+.prows{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+.prow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:var(--c);border:1px solid var(--b);border-radius:3px;padding:11px 14px;gap:8px;transition:border-color .2s}
+.prow:hover{border-color:rgba(0,230,118,.2)}
+.prl{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700}
+.prv{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;text-align:right}
+.prm{display:flex;flex-direction:column;align-items:center;gap:2px}
+.prs{font-family:'Bebas Neue',cursive;font-size:15px;color:var(--g)}
+.prh{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--g);letter-spacing:1px}
+.prz{font-size:9px;color:var(--v);letter-spacing:1px;font-family:'Barlow Condensed',sans-serif}
+
+/* PREMIOS */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:560px){.pgrid{grid-template-columns:1fr}}
+.prem{background:var(--c);border:1px solid var(--b);border-radius:4px;padding:28px 18px;text-align:center;transition:transform .2s,border-color .2s}
+.prem:hover{transform:translateY(-3px);border-color:rgba(0,230,118,.3)}
+.prem.top{border-color:rgba(0,230,118,.4);background:linear-gradient(160deg,rgba(0,230,118,.05),var(--c) 60%)}
+.pp{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:3px;color:var(--g);margin-bottom:10px}
+.pie{font-size:32px;margin-bottom:10px;display:block}
+.ptit{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--v);margin-bottom:5px}
+.pdesc{font-size:12px;color:var(--g);line-height:1.5}
+.pnota{margin-top:12px;padding-top:12px;border-top:1px solid var(--b);font-family:'Barlow Condensed',sans-serif;font-size:13px}
+.pnota small{display:block;font-size:10px;color:var(--g);margin-top:1px}
+
+/* GANADORES */
+.glist{display:flex;flex-direction:column;gap:5px}
+.grow{display:flex;align-items:center;gap:12px;background:var(--c);border:1px solid var(--b);border-radius:3px;padding:12px 16px}
+.gpos{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--v);width:24px;flex-shrink:0;text-align:center}
+.ginf{flex:1}
+.gnom{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700}
+.gfec{font-size:11px;color:var(--g);margin-top:1px}
+.gprem{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--v)}
+
+/* CTA */
+.cta{background:var(--s);border-top:1px solid var(--b);padding:70px 14px;text-align:center}
+.ctat{font-family:'Bebas Neue',cursive;font-size:clamp(40px,7vw,66px);line-height:.9;margin-bottom:14px}
+.ctas{font-family:'Barlow Condensed',sans-serif;font-size:16px;color:var(--g);letter-spacing:1px;margin-bottom:28px}
+.ctabtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ctanota{font-size:11px;color:var(--g);margin-top:14px}
+
+/* FOOTER */
+footer{background:var(--n);border-top:1px solid var(--b);padding:32px 14px}
+.fi{max-width:840px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.flogo{font-family:'Bebas Neue',cursive;font-size:20px;color:var(--v);letter-spacing:3px}
+.flinks{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.flinks a{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--g);cursor:pointer;text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--v)}
+.fcopy{font-size:11px;color:var(--g);text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--b);width:100%}
+
+/* PRODE */
+.phdr{text-align:center;padding:22px 0 18px;border-bottom:1px solid var(--b);margin-bottom:18px}
+.progw{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.progb{flex:1;height:3px;background:var(--b);border-radius:2px;overflow:hidden}
+.progf{height:100%;background:var(--v);width:0%;transition:width .3s}
+.progt{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--g);white-space:nowrap}
+.progt span{color:var(--v);font-weight:700}
+.aviso{background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:3px;padding:11px 14px;margin-bottom:14px;font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--g);line-height:1.5}
+.aviso strong{color:var(--v)}
+.dia{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--y);margin:12px 0 7px}
+.pcrd{background:var(--c);border:1px solid var(--b);border-radius:4px;margin-bottom:6px;overflow:hidden;transition:border-color .2s}
+.pcrd.done{border-color:rgba(0,230,118,.3)}
+.pchd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;gap:7px}
+.ploc{display:flex;align-items:center;gap:6px}
+.pvis{display:flex;align-items:center;gap:6px;flex-direction:row-reverse;text-align:right}
+.pnom{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;line-height:1.1}
+.pinf{font-size:9px;color:var(--g);margin-top:1px}
+.esc{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',cursive;font-size:9px;color:#fff;flex-shrink:0;border:1px solid rgba(255,255,255,.1)}
+.pmid{display:flex;flex-direction:column;align-items:center;gap:1px}
+.phor{font-family:'Barlow Condensed',sans-serif;font-size:10px;color:var(--g);letter-spacing:1px}
+.pvs{font-family:'Bebas Neue',cursive;font-size:15px;color:var(--g)}
+.pzon{font-size:8px;color:var(--v);letter-spacing:1px;font-family:'Barlow Condensed',sans-serif}
+.pred{border-top:1px solid var(--b);padding:8px 12px;background:rgba(0,0,0,.2)}
+.plbl{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--g);margin-bottom:6px}
+.fav{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:1px;padding:2px 7px;border-radius:2px;display:inline-block;margin-bottom:6px}
+.fl{background:rgba(0,100,255,.2);color:#70a0ff}
+.fe{background:rgba(255,200,0,.15);color:var(--y)}
+.fv{background:rgba(255,60,60,.15);color:#ff7070}
+.pbtns{display:flex;gap:4px;margin-bottom:6px}
+.pb{flex:1;padding:6px 2px;border:1px solid var(--b);background:transparent;color:var(--g);font-family:'Bebas Neue',cursive;font-size:13px;cursor:pointer;border-radius:3px;transition:all .15s;letter-spacing:1px}
+.pb:hover{border-color:#555;color:var(--t)}
+.pb.sl{background:rgba(0,100,255,.15);border-color:rgba(0,100,255,.6);color:#70a0ff}
+.pb.se{background:rgba(255,200,0,.1);border-color:rgba(255,200,0,.5);color:var(--y)}
+.pb.sv{background:rgba(255,60,60,.1);border-color:rgba(255,60,60,.5);color:#ff7070}
+.scrs{display:flex;align-items:center;gap:5px;margin-top:5px}
+.slbl{font-size:10px;color:var(--g);font-family:'Barlow Condensed',sans-serif;letter-spacing:1px}
+.sin{width:36px;height:28px;background:rgba(255,255,255,.05);border:1px solid var(--b);border-radius:3px;color:var(--t);font-family:'Bebas Neue',cursive;font-size:17px;text-align:center;outline:none}
+.sin:focus{border-color:var(--v)}
+.ssep{font-family:'Bebas Neue',cursive;font-size:15px;color:var(--g)}
+.anal{font-size:11px;color:var(--g);line-height:1.5;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(255,255,255,.06);font-style:italic}
+.subw{margin-top:22px;text-align:center}
+.resm{display:none;background:var(--c);border:1px solid var(--v);border-radius:4px;padding:20px;margin-top:18px}
+.resm.vis{display:block}
+.rtit{font-family:'Bebas Neue',cursive;font-size:24px;color:var(--v);text-align:center;margin-bottom:5px}
+.rsub{font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--g);text-align:center;letter-spacing:1px;margin-bottom:16px}
+.plist{max-width:460px;margin:0 auto 16px}
+.pit{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--b);font-family:'Barlow Condensed',sans-serif;font-size:12px}
+.pit:last-child{border-bottom:none}
+.pim{color:var(--g)}
+.piv{font-weight:700;font-size:14px}
+.rbtns{display:flex;flex-direction:column;align-items:center;gap:8px}
+
+/* ESCUDOS */
+.ea{background:linear-gradient(135deg,#003580,#005cbf)}
+.eb{background:linear-gradient(135deg,#6b003f,#a0005e)}
+.ec{background:linear-gradient(135deg,#cc0000,#900)}
+.ed{background:linear-gradient(135deg,#1a6b2a,#2a9940)}
+.ee{background:linear-gradient(135deg,#cc7700,#e68900)}
+.ef{background:linear-gradient(135deg,#2a2a2a,#555)}
+.eg{background:linear-gradient(135deg,#0055aa,#003d80)}
+.eh{background:linear-gradient(135deg,#009933,#007722)}
+.ei{background:linear-gradient(135deg,#8800cc,#6600aa)}
+.ej{background:linear-gradient(135deg,#00c,#00a)}
+.ek{background:linear-gradient(135deg,#660033,#440022)}
+.em{background:linear-gradient(135deg,#0a3a6e,#0d4f94)}
+
+/* REGLAMENTO */
+.rhdr{text-align:center;padding:22px 0 18px;border-bottom:1px solid var(--b);margin-bottom:24px}
+.indice{background:var(--c);border:1px solid var(--b);border-radius:4px;padding:16px 20px;margin-bottom:24px}
+.itit{font-family:'Bebas Neue',cursive;font-size:16px;letter-spacing:2px;color:var(--v);margin-bottom:10px}
+.ilink{display:block;font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--g);padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:color .2s;text-decoration:none}
+.ilink:last-child{border-bottom:none}
+.ilink:hover{color:var(--v)}
+.ilink span{color:var(--v);margin-right:7px;font-weight:700}
+.art{margin-bottom:32px;scroll-margin-top:60px}
+.atit{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;color:var(--v);border-bottom:1px solid var(--b);padding-bottom:7px;margin-bottom:12px}
+.asub{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--t);margin:12px 0 6px}
+.rp{font-size:13px;color:#b0b0c0;line-height:1.7;margin-bottom:7px}
+.rul{padding-left:0;list-style:none;margin-bottom:7px}
+.rul li{font-size:13px;color:#b0b0c0;line-height:1.7;padding:3px 0 3px 16px;position:relative}
+.rul li::before{content:"→";position:absolute;left:0;color:var(--v);font-size:11px}
+.rol{padding-left:16px;margin-bottom:7px}
+.rol li{font-size:13px;color:#b0b0c0;line-height:1.7;padding:3px 0}
+.rtab{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:12px}
+.rtab th{background:rgba(0,230,118,.1);color:var(--v);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px;padding:8px 10px;text-align:left;border:1px solid var(--b)}
+.rtab td{padding:7px 10px;border:1px solid var(--b);color:#b0b0c0}
+.rtab tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.rcaja{background:rgba(0,230,118,.06);border:1px solid rgba(0,230,118,.2);border-radius:3px;padding:10px 14px;margin:8px 0 12px}
+.rcajt{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;color:var(--v);letter-spacing:1px;margin-bottom:4px;text-transform:uppercase}
+.rcaja p{font-size:12px;color:#90b09a;margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="logo" onclick="go('home')">GOLAZO</span>
+  <ul class="nl">
+    <li><a onclick="go('home')">Inicio</a></li>
+    <li><a onclick="go('prode')">El Prode</a></li>
+    <li><a onclick="go('reglamento')">Reglamento</a></li>
+    <li><a onclick="go('prode')" class="cta">JUGAR</a></li>
+  </ul>
+</nav>
+
+<!-- ======= HOME ======= -->
+<div class="pg on" id="pg-home">
+  <div class="hero">
+    <div class="hc">
+      <div class="eye">⚽ Liga Profesional Argentina · Apertura 2026</div>
+      <h1 class="ht"><span class="l1">EL PRODE</span><span class="l2">QUE PAGA</span></h1>
+      <p class="hs">Pronosticá los resultados · <strong>Competí contra todos</strong> · Ganá el pozo</p>
+      <div class="hbtns">
+        <button class="btn" onclick="go('prode')">JUGAR FECHA 12</button>
+        <button class="btn2" onclick="document.getElementById('como').scrollIntoView({behavior:'smooth'})">CÓMO FUNCIONA</button>
+      </div>
+      <div class="hstats">
+        <div><span class="sn">16</span><div class="sl">Fechas torneo</div></div>
+        <div><span class="sn">15</span><div class="sl">Partidos fecha</div></div>
+        <div><span class="sn">3</span><div class="sl">Premios fecha</div></div>
+        <div><span class="sn">48hs</span><div class="sl">Para cobrar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" id="como" style="background:var(--n)">
+    <div class="sec-in">
+      <div class="sec-tag">El juego</div>
+      <div class="sec-tit">ASÍ DE SIMPLE</div>
+      <div class="div"></div>
+      <div class="pasos">
+        <div class="paso"><div class="pn">01</div><span class="pi2">💳</span><div class="pt">PAGÁ LA ENTRADA</div><div class="pd">El valor se anuncia por fecha. Pagás por Mercado Pago o transferencia. Hasta 3 fichas.</div></div>
+        <div class="paso"><div class="pn">02</div><span class="pi2">📋</span><div class="pt">COMPLETÁ EL PRODE</div><div class="pd">15 partidos. Elegís 1 (local), X (empate) o 2 (visita). Marcador exacto opcional para más puntos.</div></div>
+        <div class="paso"><div class="pn">03</div><span class="pi2">⏱️</span><div class="pt">ESPERÁS LOS PARTIDOS</div><div class="pd">Cierre 30 min antes del primer partido. Seguís el ranking en tiempo real.</div></div>
+        <div class="paso"><div class="pn">04</div><span class="pi2">🏆</span><div class="pt">GANÁS EL POZO</div><div class="pd">El que más puntos acumula gana el premio mayor. El 2do y 3ro también cobran.</div></div>
+        <div class="paso"><div class="pn">05</div><span class="pi2">💰</span><div class="pt">COBRÁS EN 48HS</div><div class="pd">El premio llega a tu Mercado Pago o cuenta bancaria en 48hs del ranking final.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--s);border-top:1px solid var(--b);border-bottom:1px solid var(--b)">
+    <div class="sec-in">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px">
+        <div>
+          <div class="sec-tag">Apertura 2026</div>
+          <div class="sec-tit">FECHA 12</div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--g);letter-spacing:1px">20 al 25 de Marzo · Cierre: Vie 20/03 · 20:30hs</div>
+        </div>
+        <div style="background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.2);border-radius:4px;padding:12px 18px;text-align:center">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--v);margin-bottom:3px">⏱️ CIERRE</div>
+          <div style="font-family:'Bebas Neue',cursive;font-size:20px;color:var(--v)">VIE 20/03 · 20:30HS</div>
+          <div style="font-size:10px;color:var(--g);margin-top:1px">30 min antes del 1er partido</div>
+        </div>
+      </div>
+      <div class="prows">
+        <div class="prow"><div class="prl">Vélez ⭐</div><div class="prm"><span class="prs">VS</span><span class="prh">15:30</span><span class="prz">ZONA A</span></div><div class="prv">Lanús</div></div>
+        <div class="prow"><div class="prl">Defensa y Just.</div><div class="prm"><span class="prs">VS</span><span class="prh">17:45</span><span class="prz">ZONA A</span></div><div class="prv">Unión</div></div>
+        <div class="prow"><div class="prl">Independiente</div><div class="prm"><span class="prs">VS</span><span class="prh">20:00</span><span class="prz">ZONA A</span></div><div class="prv">Talleres</div></div>
+        <div class="prow"><div class="prl">Belgrano</div><div class="prm"><span class="prs">VS</span><span class="prh">22:15</span><span class="prz">ZONA B</span></div><div class="prv">Racing</div></div>
+        <div class="prow"><div class="prl">Boca Juniors</div><div class="prm"><span class="prs">VS</span><span class="prh">20:00</span><span class="prz">ZONA A</span></div><div class="prv">Instituto</div></div>
+        <div class="prow"><div class="prl">Ind. Rivadavia 🔝</div><div class="prm"><span class="prs">VS</span><span class="prh">22:15</span><span class="prz">ZONA B</span></div><div class="prv">Rosario Central</div></div>
+      </div>
+      <div style="background:var(--c);border:1px dashed var(--b);border-radius:3px;padding:14px;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:2px;color:var(--g);margin-bottom:20px">+ 9 PARTIDOS MÁS · COMPLETÁ EL PRODE PARA VER TODOS</div>
+      <div style="text-align:center"><button class="btn" onclick="go('prode')">COMPLETAR MI PRODE →</button></div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--n)">
+    <div class="sec-in">
+      <div class="sec-tag">El dinero</div>
+      <div class="sec-tit">LOS PREMIOS</div>
+      <div class="div"></div>
+      <div class="pgrid">
+        <div class="prem top"><div class="pp">PRIMER PUESTO</div><span class="pie">🥇</span><div class="ptit">PREMIO MAYOR</div><div class="pdesc">El ganador se lleva la parte principal del pozo</div><div class="pnota">Se anuncia cada fecha<small>Según los inscriptos</small></div></div>
+        <div class="prem"><div class="pp">SEGUNDO PUESTO</div><span class="pie">🥈</span><div class="ptit">PREMIO 2DO</div><div class="pdesc">El segundo también cobra premio real</div><div class="pnota">Se anuncia cada fecha<small>Según los inscriptos</small></div></div>
+        <div class="prem"><div class="pp">TERCER PUESTO</div><span class="pie">🥉</span><div class="ptit">PREMIO 3RO</div><div class="pdesc">El podio completo cobra. Sin excusas.</div><div class="pnota">Se anuncia cada fecha<small>Según los inscriptos</small></div></div>
+      </div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap;background:var(--c);border:1px solid var(--b);border-radius:3px;padding:16px 20px">
+        <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--g);text-transform:uppercase;margin-bottom:2px">Premios</div><div style="font-family:'Bebas Neue',cursive;font-size:20px">3 ganadores</div></div>
+        <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--g);text-transform:uppercase;margin-bottom:2px">Mínimo jugadores</div><div style="font-family:'Bebas Neue',cursive;font-size:20px">10 para activar</div></div>
+        <div><div style="font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:3px;color:var(--g);text-transform:uppercase;margin-bottom:2px">Pago</div><div style="font-family:'Bebas Neue',cursive;font-size:20px">48hs del ranking</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="background:var(--s);border-top:1px solid var(--b)">
+    <div class="sec-in">
+      <div class="sec-tag">Historial</div>
+      <div class="sec-tit">ÚLTIMOS GANADORES</div>
+      <div class="div"></div>
+      <div class="glist">
+        <div class="grow"><div class="gpos">1</div><div class="ginf"><div class="gnom">Martín G. — Buenos Aires</div><div class="gfec">Fecha 11 · Apertura 2026</div></div><div class="gprem">🏆 GANADOR</div></div>
+        <div class="grow"><div class="gpos">1</div><div class="ginf"><div class="gnom">Luciana P. — Córdoba</div><div class="gfec">Fecha 10 · Apertura 2026</div></div><div class="gprem">🏆 GANADOR</div></div>
+        <div class="grow"><div class="gpos">1</div><div class="ginf"><div class="gnom">El Gallego — Rosario</div><div class="gfec">Fecha 9 · Apertura 2026</div></div><div class="gprem">🏆 GANADOR</div></div>
+      </div>
+      <p style="font-size:11px;color:var(--g);margin-top:12px;font-style:italic">* Nombres con permiso o apodo a elección.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div style="max-width:620px;margin:0 auto">
+      <div class="sec-tag">Fecha 12 · Apertura 2026</div>
+      <div class="ctat">¿ESTÁS<br><span style="color:var(--v)">ADENTRO?</span></div>
+      <p class="ctas">Cierre: Vie 20/03 · 20:30hs · Consultá la entrada por WhatsApp</p>
+      <div class="ctabtns" style="margin-bottom:10px">
+        <a class="btnwsp" href="https://wa.me/5492615119418?text=Quiero%20jugar%20el%20prode%20Fecha%2012%20de%20GOLAZO!" target="_blank">📱 INSCRIBIRME POR WHATSAPP</a>
+      </div>
+      <div class="ctabtns">
+        <button class="btn" onclick="go('prode')">COMPLETAR EL PRODE ONLINE</button>
+        <button class="btn2" onclick="go('reglamento')">VER REGLAMENTO</button>
+      </div>
+      <p class="ctanota">Confirmación por WhatsApp en menos de 2 horas.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="fi">
+      <div class="flogo">GOLAZO</div>
+      <ul class="flinks">
+        <li><a onclick="go('home')">Inicio</a></li>
+        <li><a onclick="go('prode')">El Prode</a></li>
+        <li><a onclick="go('reglamento')">Reglamento</a></li>
+        <li><a href="https://wa.me/5492615119418" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="fcopy">© 2026 GOLAZO AR · golazoclub.futbol · Solo mayores de 18 años · Jugá responsablemente</div>
+  </footer>
+</div>
+
+<!-- ======= PRODE ======= -->
+<div class="pg" id="pg-prode">
+  <div class="w">
+    <div class="phdr">
+      <div class="eye">⚽ Liga Profesional · Apertura 2026</div>
+      <h1 style="font-family:'Bebas Neue',cursive;font-size:clamp(38px,9vw,60px);line-height:.9;background:linear-gradient(135deg,#fff 30%,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px">TU PRODE</h1>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--g);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px">Fecha 12 · 20 al 25 de Marzo</div>
+      <div class="badge">CIERRE: VIE 20/03 · 20:30HS</div>
+    </div>
+    <div class="aviso"><strong>¿Cómo jugar?</strong> Elegí 1 (local), X (empate) o 2 (visita) para cada partido. Marcador exacto opcional para puntos extra. Al terminar te abrimos WhatsApp con el resumen listo.</div>
+    <div class="progw"><div class="progb"><div class="progf" id="pf"></div></div><div class="progt" id="ptxt">Completados <span>0/15</span></div></div>
+    <div id="partidos"></div>
+    <div class="subw"><button class="btn" onclick="enviar()" style="font-size:16px;padding:14px 40px">✅ TERMINAR MI PRODE</button></div>
+    <div class="resm" id="res">
+      <div class="rtit">🏆 TU PRODE LISTO</div>
+      <div class="rsub">Envianos esto por WhatsApp para confirmar tu inscripción y coordinar el pago</div>
+      <div class="plist" id="lista"></div>
+      <div class="rbtns">
+        <a class="btnwsp" id="bwsp" href="#" target="_blank">📱 ENVIAR POR WHATSAPP</a>
+        <button style="background:transparent;border:1px solid var(--b);color:var(--g);font-family:'Bebas Neue',cursive;font-size:14px;letter-spacing:2px;padding:9px 22px;cursor:pointer;border-radius:2px;transition:all .2s" onclick="resetProde()">↩ VOLVER A HACER</button>
+        <button class="btn2" style="font-size:14px;padding:9px 22px" onclick="go('home')">← INICIO</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= REGLAMENTO ======= -->
+<div class="pg" id="pg-reglamento">
+  <div class="w">
+    <div class="rhdr">
+      <div class="eye">⚽ GOLAZO — El Prode Argentino</div>
+      <h1 style="font-family:'Bebas Neue',cursive;font-size:clamp(38px,9vw,60px);line-height:.9;background:linear-gradient(135deg,#fff 30%,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px">REGLAMENTO</h1>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:12px;color:var(--g);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px">Apertura 2026 · Versión 1.0</div>
+      <div class="badge">OFICIAL</div>
+    </div>
+    <div class="indice">
+      <div class="itit">ÍNDICE</div>
+      <a class="ilink" href="#r1"><span>01</span>Descripción del juego</a>
+      <a class="ilink" href="#r2"><span>02</span>Inscripción y participantes</a>
+      <a class="ilink" href="#r3"><span>03</span>Sistema de pronósticos</a>
+      <a class="ilink" href="#r4"><span>04</span>Sistema de puntuación</a>
+      <a class="ilink" href="#r5"><span>05</span>El pozo y los premios</a>
+      <a class="ilink" href="#r6"><span>06</span>Conducta y fair play</a>
+      <a class="ilink" href="#r7"><span>07</span>Reclamos y resoluciones</a>
+      <a class="ilink" href="#r8"><span>08</span>Soporte al jugador</a>
+      <a class="ilink" href="#r9"><span>09</span>Privacidad y datos</a>
+      <a class="ilink" href="#r10"><span>10</span>Condiciones generales</a>
+    </div>
+    <div class="art" id="r1"><div class="atit">ARTÍCULO 1 — DESCRIPCIÓN DEL JUEGO</div><p class="rp">GOLAZO es un juego de pronósticos deportivos basado en la Liga Profesional Argentina. Los participantes predicen resultados y compiten por un pozo de premios.</p><ul class="rul"><li>Juego privado y voluntario entre particulares.</li><li>Solo mayores de 18 años.</li><li>Inscribirse implica aceptar este reglamento.</li><li>El operador organiza el juego sin participar como jugador.</li></ul></div>
+    <div class="art" id="r2"><div class="atit">ARTÍCULO 2 — INSCRIPCIÓN</div><ol class="rol"><li>Completás tus pronósticos en la web o por WhatsApp.</li><li>Abonás la entrada vía Mercado Pago o transferencia.</li><li>Enviás el comprobante al WhatsApp del operador.</li><li>El operador confirma en menos de 2 horas.</li><li>Sin confirmación la inscripción NO es válida.</li></ol><div class="rcaja"><div class="rcajt">⚠️ Cierre</div><p>El plazo vence 30 minutos antes del primer partido. Sin excepciones.</p></div><ul class="rul"><li>Hasta 3 fichas por jugador por fecha con pronósticos distintos.</li><li>No se admiten modificaciones luego del cierre.</li></ul></div>
+    <div class="art" id="r3"><div class="atit">ARTÍCULO 3 — PRONÓSTICOS</div><table class="rtab"><tr><th>Opción</th><th>Significado</th></tr><tr><td><strong>1</strong></td><td>Gana el LOCAL</td></tr><tr><td><strong>X</strong></td><td>Empate</td></tr><tr><td><strong>2</strong></td><td>Gana el VISITANTE</td></tr></table><ul class="rul"><li>El marcador exacto es opcional y suma puntos bonus.</li><li>Solo computa si el resultado 1X2 fue correcto.</li><li>Partido suspendido antes del min 75 → pronóstico anulado.</li><li>Suspendido después del min 75 → resultado al momento es válido.</li></ul></div>
+    <div class="art" id="r4"><div class="atit">ARTÍCULO 4 — PUNTUACIÓN</div><table class="rtab"><tr><th>Acierto</th><th>Puntos</th></tr><tr><td>Resultado 1X2 correcto</td><td><strong>3 puntos</strong></td></tr><tr><td>Marcador exacto correcto</td><td><strong>+5 bonus</strong></td></tr><tr><td>Diferencia de goles correcta</td><td><strong>+2 bonus</strong></td></tr><tr><td>Resultado incorrecto</td><td>0 puntos</td></tr></table><div class="rcaja"><div class="rcajt">💡 Ejemplo</div><p>Pronosticaste: Vélez gana, marcador 2-0 · Resultado real: Vélez 2-0 → +3 resultado +5 marcador = 8 puntos</p></div><div class="asub">Desempate</div><ol class="rol"><li>Mayor cantidad de marcadores exactos acertados.</li><li>Más resultados correctos en partidos destacados de la fecha.</li><li>Si persiste el empate, el pozo se divide en partes iguales.</li></ol></div>
+    <div class="art" id="r5"><div class="atit">ARTÍCULO 5 — PREMIOS</div><ul class="rul"><li>Hay 3 premios por fecha. La distribución se anuncia al inicio de cada fecha.</li><li>Mínimo 10 jugadores para que la fecha sea válida.</li><li>Si no se llega a 10, las entradas se devuelven al 100%.</li><li>Los premios se pagan dentro de las 48hs del ranking final por Mercado Pago o transferencia.</li></ul></div>
+    <div class="art" id="r6"><div class="atit">ARTÍCULO 6 — CONDUCTA</div><ul class="rul"><li>Respeto entre todos los participantes.</li><li>El operador puede descalificar jugadores con conducta fraudulenta sin devolver la entrada.</li><li>Se publica el listado de inscriptos y pronósticos antes del primer partido.</li><li>Prohibido compartir pronósticos antes del cierre.</li></ul></div>
+    <div class="art" id="r7"><div class="atit">ARTÍCULO 7 — RECLAMOS</div><p class="rp">Todo reclamo dentro de las 24hs del ranking definitivo. Pasado ese plazo los resultados son firmes.</p><ol class="rol"><li>Enviás el reclamo por WhatsApp con el partido y el error.</li><li>El operador responde en máximo 12 horas.</li><li>Si el error es comprobable, se corrige el ranking.</li><li>La decisión del operador es definitiva.</li></ol><div class="rcaja"><div class="rcajt">📱 Canal de reclamos</div><p>WhatsApp: +54 9 261 511 9418 · Asunto: RECLAMO FECHA [número] · Atención: 9 a 22hs</p></div></div>
+    <div class="art" id="r8"><div class="atit">ARTÍCULO 8 — SOPORTE</div><table class="rtab"><tr><th>Canal</th><th>Horario</th></tr><tr><td>WhatsApp +54 9 261 511 9418</td><td>9:00 - 22:00hs</td></tr><tr><td>Instagram @golazoclub</td><td>24hs</td></tr><tr><td>golazoclub.futbol</td><td>Siempre</td></tr></table><p class="rp"><strong style="color:var(--v)">¿No recibí confirmación?</strong> Reenviá el comprobante con tu nombre. Confirmamos en 2hs.</p><p class="rp"><strong style="color:var(--v)">¿Puedo cambiar pronósticos?</strong> No. Luego del cierre no hay cambios.</p><p class="rp"><strong style="color:var(--v)">¿Cuándo cobro?</strong> Dentro de las 48hs del ranking final.</p></div>
+    <div class="art" id="r9"><div class="atit">ARTÍCULO 9 — PRIVACIDAD</div><ul class="rul"><li>Los datos se usan solo para administrar el juego y pagar premios.</li><li>No se comparten con terceros bajo ninguna circunstancia.</li><li>Los ganadores pueden publicarse con apodo a elección.</li></ul></div>
+    <div class="art" id="r10"><div class="atit">ARTÍCULO 10 — CONDICIONES GENERALES</div><p class="rp"><strong style="color:var(--v)">Aceptación:</strong> Inscribirse y pagar implica aceptar este reglamento en su totalidad.</p><p class="rp"><strong style="color:var(--v)">Modificaciones:</strong> El operador puede modificar el reglamento entre fechas con 48hs de aviso.</p><p class="rp"><strong style="color:var(--v)">Marco legal:</strong> Pool privado entre particulares. No es una empresa de juegos de azar.</p><p class="rp"><strong style="color:var(--v)">Vigencia:</strong> Torneo Apertura 2026 de la Liga Profesional Argentina.</p></div>
+    <div style="background:var(--c);border:1px solid var(--b);border-radius:4px;padding:22px;text-align:center;margin-top:28px">
+      <div style="font-family:'Bebas Neue',cursive;font-size:26px;color:var(--v);margin-bottom:7px">¿LISTO PARA JUGAR?</div>
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--g);letter-spacing:1px;margin-bottom:16px">Fecha 12 · Cierre Vie 20/03 · 20:30hs</p>
+      <button class="btn" onclick="go('prode')">HACER MI PRODE →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function go(p){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(p==='prode'){setTimeout(()=>{render();upd();},60);}
+}
+
+const PD=[
+  {id:0,dia:"📅 Viernes 20/03",h:"21:00",z:"Zona B",l:{n:"Banfield",a:"BAN",c:"eg",p:11,pos:"11°"},v:{n:"Tigre",a:"TIG",c:"ec",p:12,pos:"9°"},f:"e",an:"Banfield irregular, Tigre tampoco consolida. El empate es el resultado más probable."},
+  {id:1,dia:null,h:"21:00",z:"Zona B",l:{n:"Atl. Tucumán",a:"ATU",c:"ed",p:6,pos:"14°"},v:{n:"Gimnasia LP",a:"GIM",c:"ed",p:13,pos:"7°"},f:"v",an:"El Decano es colero con solo 6 pts. Gimnasia LP tiene más jerarquía. Favorita la visita."},
+  {id:2,dia:"📅 Sábado 21/03",h:"15:30",z:"Zona A",l:{n:"Vélez ⭐",a:"VEL",c:"ea",p:22,pos:"1° inv."},v:{n:"Lanús",a:"LAN",c:"eb",p:13,pos:"10°"},f:"l",an:"Vélez invicto con 22 pts, único líder Zona A. En El Fortín es una máquina. Lanús viene de golear 5-0 a Newell's pero la diferencia es grande."},
+  {id:3,dia:null,h:"17:45",z:"Zona A",l:{n:"Newell's ⚠️",a:"NEW",c:"ec",p:2,pos:"15°"},v:{n:"Gimnasia Mza.",a:"GDM",c:"ed",p:8,pos:"12°"},f:"v",an:"Newell's apenas 2 puntos en 11 fechas — viene de perder 5-0 con Lanús. Gimnasia Mza. llega favorita."},
+  {id:4,dia:null,h:"17:45",z:"Zona A",l:{n:"Defensa y Just.",a:"DYJ",c:"ee",p:19,pos:"2°"},v:{n:"Unión",a:"UNI",c:"ec",p:17,pos:"3°"},f:"l",an:"Duelo top Zona A. Defensa viene de golear 5-2 a San Lorenzo. Unión es sólida. Ventaja local."},
+  {id:5,dia:null,h:"20:00",z:"Zona A",l:{n:"Independiente",a:"IND",c:"ec",p:14,pos:"6°"},v:{n:"Talleres",a:"TAL",c:"ea",p:14,pos:"5°"},f:"e",an:"Ambos con 14 pts. Independiente perdió vs Instituto. Talleres empató 0-0 el clásico cordobés. Muy parejo."},
+  {id:6,dia:null,h:"22:15",z:"Zona B",l:{n:"Belgrano",a:"BEL",c:"eg",p:19,pos:"2°"},v:{n:"Racing",a:"RAC",c:"ef",p:15,pos:"5°"},f:"l",an:"Belgrano es escolta en Zona B con 19 pts. Racing viene en alza ganando 2-0 vs Estudiantes RC. Partido parejo pero el Pirata tiene ventaja de local."},
+  {id:7,dia:"📅 Domingo 22/03",h:"15:30",z:"Zona B",l:{n:"Sarmiento",a:"SAR",c:"eh",p:8,pos:"13°"},v:{n:"Aldosivi",a:"ALD",c:"ea",p:5,pos:"15°"},f:"l",an:"Aldosivi todavía no ganó en el torneo (5 pts en 11 fechas). Sarmiento debe aprovechar la localía."},
+  {id:8,dia:null,h:"17:45",z:"Zona B",l:{n:"Est. Río Cuarto ⚠️",a:"ERC",c:"ei",p:2,pos:"15°"},v:{n:"River Plate",a:"RIV",c:"ec",p:14,pos:"6°"},f:"v",an:"River lleva dos victorias seguidas con Coudet. Est. Río Cuarto (2 pts) es colero junto a Newell's. El Millo aplastante favorito."},
+  {id:9,dia:null,h:"20:00",z:"Zona A",l:{n:"Boca Juniors",a:"BOC",c:"ej",p:14,pos:"7°"},v:{n:"Instituto",a:"INS",c:"ec",p:10,pos:"11°"},f:"l",an:"Boca necesita ganar en la Bombonera. Instituto sorprendió ganando 2-1 a Independiente pero el local tiene más peso."},
+  {id:10,dia:null,h:"22:15",z:"Zona B",l:{n:"Ind. Rivadavia",a:"IRV",c:"ec",p:20,pos:"1°🔝"},v:{n:"Rosario Central",a:"RCE",c:"ea",p:18,pos:"3°"},f:"e",an:"El partidazo de la fecha. Líder Zona B vs 3°. Rivadavia siempre gana de manera agónica. Central con Di María juega cada vez mejor."},
+  {id:11,dia:null,h:"22:15",z:"Interzonal",l:{n:"Argentinos Jr.",a:"ARG",c:"ec",p:11,pos:"10° B"},v:{n:"Platense",a:"PLA",c:"em",p:14,pos:"8° A"},f:"v",an:"Platense viene mejor y necesita afianzarse en zona de playoffs. Argentinos es irregular en este torneo."},
+  {id:12,dia:"📅 Lunes 23/03",h:"19:00",z:"Zona A",l:{n:"Estudiantes LP",a:"EST",c:"ec",p:15,pos:"4°"},v:{n:"Central Córdoba",a:"CCO",c:"ed",p:9,pos:"12°"},f:"l",an:"El Pincha es 4° y viene de ganar vs Gimnasia Mza. Central Córdoba peleando por no caer en zona de descenso."},
+  {id:13,dia:null,h:"21:15",z:"Zona B",l:{n:"Huracán",a:"HUR",c:"ef",p:13,pos:"8°"},v:{n:"Barracas Central",a:"BRC",c:"ec",p:15,pos:"4°"},f:"v",an:"Barracas viene en gran momento ganando 2-1 a Atlético Tucumán. Huracán necesita los 3 puntos para no quedar afuera de playoffs."},
+  {id:14,dia:"📅 Miérc. 25/03",h:"19:00",z:"Zona A",l:{n:"Dep. Riestra",a:"DRI",c:"ek",p:7,pos:"13°"},v:{n:"San Lorenzo",a:"SLO",c:"ec",p:13,pos:"9°"},f:"v",an:"Riestra es anteúltimo en Zona A. San Lorenzo, pese a la goleada 5-2 sufrida vs Defensa, tiene más jerarquía. La visita debería ganar."},
+];
+
+const sel={};
+
+function render(){
+  const c=document.getElementById('partidos');
+  if(!c)return;
+  let h='',d='';
+  PD.forEach(p=>{
+    if(p.dia&&p.dia!==d){d=p.dia;h+=`<div class="dia">${p.dia}</div>`;}
+    const ft=p.f==='l'?`<span class="fav fl">🔵 Fav: ${p.l.n}</span>`:p.f==='v'?`<span class="fav fv">🔴 Fav: ${p.v.n}</span>`:`<span class="fav fe">🟡 Parejo</span>`;
+    h+=`<div class="pcrd" id="c${p.id}">
+<div class="pchd">
+<div class="ploc"><div class="esc ${p.l.c}">${p.l.a}</div><div><div class="pnom">${p.l.n}</div><div class="pinf">${p.l.pos}·${p.l.p}pts</div></div></div>
+<div class="pmid"><span class="phor">${p.h}</span><span class="pvs">VS</span><span class="pzon">${p.z}</span></div>
+<div class="pvis"><div class="esc ${p.v.c}">${p.v.a}</div><div><div class="pnom">${p.v.n}</div><div class="pinf">${p.v.pos}·${p.v.p}pts</div></div></div>
+</div>
+<div class="pred">
+<div class="plbl">TU PREDICCIÓN</div>${ft}
+<div class="pbtns">
+<button class="pb" id="b${p.id}l" onclick="sel_(${p.id},'l')">1 LOCAL</button>
+<button class="pb" id="b${p.id}e" onclick="sel_(${p.id},'e')">X EMPATE</button>
+<button class="pb" id="b${p.id}v" onclick="sel_(${p.id},'v')">2 VISITA</button>
+</div>
+<div class="scrs"><span class="slbl">GOL EXACTO (opcional):</span>
+<input class="sin" type="number" min="0" max="9" id="sl${p.id}" placeholder="0">
+<span class="ssep">-</span>
+<input class="sin" type="number" min="0" max="9" id="sv${p.id}" placeholder="0">
+</div>
+<div class="anal">${p.an}</div>
+</div></div>`;
+  });
+  c.innerHTML=h;
+}
+
+function sel_(id,r){
+  sel[id]=sel[id]||{};sel[id].r=r;
+  ['l','e','v'].forEach(x=>{
+    const b=document.getElementById('b'+id+x);
+    if(b){b.className='pb';if(x===r)b.classList.add('s'+x);}
+  });
+  const cd=document.getElementById('c'+id);
+  if(cd)cd.classList.add('done');
+  upd();
+}
+
+function upd(){
+  const n=PD.filter(p=>sel[p.id]&&sel[p.id].r).length;
+  const pf=document.getElementById('pf');
+  const pt=document.getElementById('ptxt');
+  if(pf)pf.style.width=(n/PD.length*100)+'%';
+  if(pt)pt.innerHTML='Completados <span>'+n+'/'+PD.length+'</span>';
+}
+
+function enviar(){
+  const n=PD.filter(p=>sel[p.id]&&sel[p.id].r).length;
+  if(n<PD.length){alert('Te faltan '+(PD.length-n)+' partidos por completar!');return;}
+  let msg='GOLAZO - MI PRODE FECHA 12\n\n';
+  let html='';
+  PD.forEach(p=>{
+    const s=sel[p.id];
+    const rv=s.r==='l'?'1 - '+p.l.n:s.r==='v'?'2 - '+p.v.n:'X - Empate';
+    const sl=document.getElementById('sl'+p.id);
+    const sv=document.getElementById('sv'+p.id);
+    const sc=(sl&&sv&&sl.value&&sv.value)?' ('+sl.value+'-'+sv.value+')':'';
+    msg+=p.l.n+' vs '+p.v.n+': '+rv+sc+'\n';
+    html+='<div class="pit"><span class="pim">'+p.l.n+' vs '+p.v.n+'</span><span class="piv">'+rv+sc+'</span></div>';
+  });
+  msg+='\nQuiero inscribirme! Como pago?';
+  const lista=document.getElementById('lista');
+  const bwsp=document.getElementById('bwsp');
+  const res=document.getElementById('res');
+  if(lista)lista.innerHTML=html;
+  if(bwsp)bwsp.href='https://wa.me/5492615119418?text='+encodeURIComponent(msg);
+  if(res){res.classList.add('vis');res.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+function resetProde(){
+  Object.keys(sel).forEach(k=>delete sel[k]);
+  render();upd();
+  const res=document.getElementById('res');
+  if(res)res.classList.remove('vis');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
